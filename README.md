@@ -21,10 +21,12 @@ before yours lands.
 
 Warp cuts Weft, Weft drinks Dye, Dye stains Knot, Knot binds Warp.
 Counter the rival's last suit for +2 damage and an unravelled thread.
-The rival watches your discards, shows the suit she expects on screen,
-and plays its counter, so vary your suits. A hint search scores every
-affordable card and follow-up pair. Win a duel to draft a boon, then
-face the next market rival.
+The rival watches your discards and the table shows her whole read:
+the suit she expects, the answer she will play, and the suit that
+counters her answer, so every turn is a two-step decision, set the
+trap, spring it, or break your own pattern before she springs hers.
+A hint search scores every affordable card and follow-up pair.
+Win a duel to draft a boon, then face the next market rival.
 
 No libraries, no network, no external assets: hand-written JavaScript,
 inline SVG art and synthesized WebAudio sounds.

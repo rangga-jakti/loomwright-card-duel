@@ -4,7 +4,7 @@
 // hand sits large at the bottom, rival hand and portrait at the top,
 // life totals and thread pips always visible.
 
-import { SUITS } from './cards.js';
+import { SUITS, SUIT_ORDER } from './cards.js';
 import { cardArt, cardBack, portrait, suitGlyph, titleLoom } from './art.js';
 import { expectedSuit, season } from './state.js';
 
@@ -73,6 +73,11 @@ export function renderTable(state, ui) {
   const player = state.player;
   const s = season(state);
   const reads = expectedSuit(state);
+  // Her likely answer counters the suit she reads in your discards.
+  // The suit that counters her answer is the read the player can set up,
+  // so the table shows the whole two-step decision, not just her guess.
+  const herAnswer = SUIT_ORDER.find((s) => SUITS[s].counters === reads);
+  const counterAnswer = SUIT_ORDER.find((s) => SUITS[s].counters === herAnswer);
   const foeHand = foe.hand.map(() =>
     `<div class="back-card">${cardBack()}</div>`).join('');
   const playerHand = player.hand.map((card, i) =>
@@ -100,7 +105,10 @@ export function renderTable(state, ui) {
       </div>
       <div class="foe-hand">${foeHand}</div>
       <div class="foe-meta">${threadPips(foe)}
-        <div class="reads">Rival reads your discards: <b style="color:${SUITS[reads].color}">${SUITS[reads].name}</b></div>
+        <div class="reads">She reads <b style="color:${SUITS[reads].color}">${SUITS[reads].name}</b> in your discards
+          and will answer <b style="color:${SUITS[herAnswer].color}">${SUITS[herAnswer].name}</b>.
+          Weave <b style="color:${SUITS[counterAnswer].color}">${SUITS[counterAnswer].name}</b> to counter her answer,
+          or break your pattern.</div>
       </div>
     </header>
 
